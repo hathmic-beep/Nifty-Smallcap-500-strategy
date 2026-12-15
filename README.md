@@ -1,0 +1,1 @@
+# Nifty-Smallcap-500-strategy
