@@ -4,9 +4,31 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nifty Smallcap 500 Tracker (From 01 Sep 2026)</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; margin: 24px; background: #0f172a; color: #e2e8f0; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .card { background: #1e293b; padding: 14px; border-radius: 10px; }
+    .label { font-size: 12px; color: #94a3b8; }
+    .val { font-size: 20px; font-weight: 700; margin-top: 4px; }
+    table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 10px; overflow: hidden; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #334155; font-size: 14px; }
+    th { background: #0f172a; color: #94a3b8; }
+  </style>
 </head>
-<body style="font-family: sans-serif; margin: 24px;">
-  <h2>Nifty Smallcap 500 Tracker (From 2026-09-01)</h2>
-  <p>Awaiting first GitHub Actions run to populate NAV, deployment %, and holdings.</p>
+<body>
+  <h2>Nifty Smallcap 500 — Simulation from 2026-09-01</h2>
+  <p style="color:#94a3b8;">Last updated: 2026-12-15 14:32:32 | Regime: <strong>CHOPPY</strong></p>
+  <div class="cards">
+    <div class="card"><div class="label">Latest NAV</div><div class="val">₹9,928,484.84</div></div>
+    <div class="card"><div class="label">Total Return</div><div class="val">-0.72%</div></div>
+    <div class="card"><div class="label">Capital Deployed</div><div class="val">61.4%</div></div>
+    <div class="card"><div class="label">Breadth (&gt;50-SMA)</div><div class="val">39.89%</div></div>
+    <div class="card"><div class="label">Open Positions</div><div class="val">12</div></div>
+  </div>
+  <h3>Active Holdings</h3>
+  <table>
+    <thead><tr><th>Symbol</th><th>Shares</th><th>Entry Price</th><th>Entry Date</th></tr></thead>
+    <tbody><tr><td>360ONE</td><td>427</td><td>₹1,140.90</td><td>2026-11-05</td></tr><tr><td>AGARWALEYE</td><td>888</td><td>₹554.15</td><td>2026-11-11</td></tr><tr><td>AGIIL</td><td>1622</td><td>₹300.93</td><td>2026-11-06</td></tr><tr><td>AUTOBEES</td><td>1684</td><td>₹292.37</td><td>2026-11-11</td></tr><tr><td>BOMDYEING</td><td>4683</td><td>₹104.28</td><td>2026-11-06</td></tr><tr><td>ENRIN</td><td>149</td><td>₹3,125.90</td><td>2026-11-13</td></tr><tr><td>FIEMIND</td><td>230</td><td>₹2,133.30</td><td>2026-11-13</td></tr><tr><td>MARUTI</td><td>38</td><td>₹12,652.00</td><td>2026-11-05</td></tr><tr><td>PNB</td><td>3870</td><td>₹126.10</td><td>2026-11-05</td></tr><tr><td>SHREECEM</td><td>19</td><td>₹24,895.00</td><td>2026-11-05</td></tr><tr><td>SIGNATURE</td><td>634</td><td>₹777.60</td><td>2026-11-12</td></tr><tr><td>TMCV</td><td>1104</td><td>₹446.05</td><td>2026-11-11</td></tr></tbody>
+  </table>
 </body>
 </html>

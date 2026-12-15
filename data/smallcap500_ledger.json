@@ -1,0 +1,1021 @@
+{
+  "updated_at_ist": "2026-12-15 14:32:32",
+  "universe": "NIFTY SMALLCAP 500",
+  "sim_start_date": "2026-09-01",
+  "initial_capital": 10000000.0,
+  "latest_nav": 9928484.84,
+  "total_return_pct": -0.72,
+  "deployment_pct": 61.4,
+  "regime": "CHOPPY",
+  "breadth_50sma": 39.89,
+  "open_positions_count": 12,
+  "open_positions": [
+    {
+      "symbol": "360ONE",
+      "shares": 427,
+      "entry_price": 1140.9,
+      "entry_date": "2026-11-05"
+    },
+    {
+      "symbol": "AGARWALEYE",
+      "shares": 888,
+      "entry_price": 554.15,
+      "entry_date": "2026-11-11"
+    },
+    {
+      "symbol": "AGIIL",
+      "shares": 1622,
+      "entry_price": 300.93,
+      "entry_date": "2026-11-06"
+    },
+    {
+      "symbol": "AUTOBEES",
+      "shares": 1684,
+      "entry_price": 292.37,
+      "entry_date": "2026-11-11"
+    },
+    {
+      "symbol": "BOMDYEING",
+      "shares": 4683,
+      "entry_price": 104.28,
+      "entry_date": "2026-11-06"
+    },
+    {
+      "symbol": "ENRIN",
+      "shares": 149,
+      "entry_price": 3125.9,
+      "entry_date": "2026-11-13"
+    },
+    {
+      "symbol": "FIEMIND",
+      "shares": 230,
+      "entry_price": 2133.3,
+      "entry_date": "2026-11-13"
+    },
+    {
+      "symbol": "MARUTI",
+      "shares": 38,
+      "entry_price": 12652.0,
+      "entry_date": "2026-11-05"
+    },
+    {
+      "symbol": "PNB",
+      "shares": 3870,
+      "entry_price": 126.1,
+      "entry_date": "2026-11-05"
+    },
+    {
+      "symbol": "SHREECEM",
+      "shares": 19,
+      "entry_price": 24895.0,
+      "entry_date": "2026-11-05"
+    },
+    {
+      "symbol": "SIGNATURE",
+      "shares": 634,
+      "entry_price": 777.6,
+      "entry_date": "2026-11-12"
+    },
+    {
+      "symbol": "TMCV",
+      "shares": 1104,
+      "entry_price": 446.05,
+      "entry_date": "2026-11-11"
+    }
+  ],
+  "closed_trades_count": 22,
+  "recent_trades": [
+    {
+      "symbol": "IOLCP",
+      "entry_date": "2026-09-07",
+      "exit_date": "2026-09-11",
+      "entry_price": 213.04,
+      "exit_price": 194.31,
+      "shares": 2374,
+      "pnl": -45156.96,
+      "reason": "HARD_STOP"
+    },
+    {
+      "symbol": "ARFIN",
+      "entry_date": "2026-09-07",
+      "exit_date": "2026-09-11",
+      "entry_price": 95.27,
+      "exit_price": 85.98,
+      "shares": 5308,
+      "pnl": -49995.89,
+      "reason": "HARD_STOP"
+    },
+    {
+      "symbol": "GHCLTEXTIL",
+      "entry_date": "2026-09-01",
+      "exit_date": "2026-09-15",
+      "entry_price": 140.45,
+      "exit_price": 119.62,
+      "shares": 3559,
+      "pnl": -74772.56,
+      "reason": "TRAIL_STOP"
+    },
+    {
+      "symbol": "JINDWORLD",
+      "entry_date": "2026-09-01",
+      "exit_date": "2026-09-15",
+      "entry_price": 42.08,
+      "exit_price": 49.44,
+      "shares": 11882,
+      "pnl": 86570.35,
+      "reason": "TRAIL_STOP"
+    },
+    {
+      "symbol": "ASIANENE",
+      "entry_date": "2026-09-03",
+      "exit_date": "2026-09-15",
+      "entry_price": 523.0,
+      "exit_price": 485.25,
+      "shares": 960,
+      "pnl": -36938.76,
+      "reason": "TRAIL_STOP"
+    },
+    {
+      "symbol": "GIPCL",
+      "entry_date": "2026-09-03",
+      "exit_date": "2026-09-15",
+      "entry_price": 208.04,
+      "exit_price": 188.31,
+      "shares": 2413,
+      "pnl": -48290.08,
+      "reason": "HARD_STOP"
+    },
+    {
+      "symbol": "BAJAJ-AUTO",
+      "entry_date": "2026-09-01",
+      "exit_date": "2026-09-22",
+      "entry_price": 12361.0,
+      "exit_price": 11363.0,
+      "shares": 40,
+      "pnl": -40601.78,
+      "reason": "HARD_STOP"
+    },
+    {
+      "symbol": "EMMVEE",
+      "entry_date": "2026-09-11",
+      "exit_date": "2026-09-24",
+      "entry_price": 346.0,
+      "exit_price": 317.6,
+      "shares": 1199,
+      "pnl": -34622.8,
+      "reason": "HARD_STOP"
+    },
+    {
+      "symbol": "KISSHT",
+      "entry_date": "2026-09-07",
+      "exit_date": "2026-09-28",
+      "entry_price": 320.95,
+      "exit_price": 344.9,
+      "shares": 1575,
+      "pnl": 36906.42,
+      "reason": "RISK_OFF"
+    },
+    {
+      "symbol": "SHAREINDIA",
+      "entry_date": "2026-09-17",
+      "exit_date": "2026-09-28",
+      "entry_price": 218.44,
+      "exit_price": 206.1,
+      "shares": 2249,
+      "pnl": -28447.94,
+      "reason": "RISK_OFF"
+    },
+    {
+      "symbol": "TATVA",
+      "entry_date": "2026-09-18",
+      "exit_date": "2026-09-28",
+      "entry_price": 1770.2,
+      "exit_price": 1760.2,
+      "shares": 277,
+      "pnl": -3501.36,
+      "reason": "RISK_OFF"
+    },
+    {
+      "symbol": "RGL",
+      "entry_date": "2026-09-23",
+      "exit_date": "2026-09-28",
+      "entry_price": 170.48,
+      "exit_price": 163.23,
+      "shares": 2882,
+      "pnl": -21600.14,
+      "reason": "RISK_OFF"
+    },
+    {
+      "symbol": "LLOYDSENGG",
+      "entry_date": "2026-09-23",
+      "exit_date": "2026-09-28",
+      "entry_price": 91.52,
+      "exit_price": 95.97,
+      "shares": 5368,
+      "pnl": 23114.85,
+      "reason": "RISK_OFF"
+    },
+    {
+      "symbol": "GMRP&UI",
+      "entry_date": "2026-09-24",
+      "exit_date": "2026-09-28",
+      "entry_price": 101.41,
+      "exit_price": 101.9,
+      "shares": 4797,
+      "pnl": 1617.31,
+      "reason": "RISK_OFF"
+    },
+    {
+      "symbol": "TATVA",
+      "entry_date": "2026-10-07",
+      "exit_date": "2026-10-08",
+      "entry_price": 1991.2,
+      "exit_price": 1855.6,
+      "shares": 244,
+      "pnl": -33765.55,
+      "reason": "RISK_OFF"
+    },
+    {
+      "symbol": "ARFIN",
+      "entry_date": "2026-10-07",
+      "exit_date": "2026-10-08",
+      "entry_price": 103.06,
+      "exit_price": 107.52,
+      "shares": 4732,
+      "pnl": 20341.54,
+      "reason": "RISK_OFF"
+    },
+    {
+      "symbol": "LEMONTREE",
+      "entry_date": "2026-10-07",
+      "exit_date": "2026-10-08",
+      "entry_price": 112.52,
+      "exit_price": 110.05,
+      "shares": 4334,
+      "pnl": -11420.42,
+      "reason": "RISK_OFF"
+    },
+    {
+      "symbol": "IOLCP",
+      "entry_date": "2026-10-07",
+      "exit_date": "2026-10-08",
+      "entry_price": 220.22,
+      "exit_price": 205.55,
+      "shares": 2214,
+      "pnl": -33162.01,
+      "reason": "RISK_OFF"
+    },
+    {
+      "symbol": "TARIL",
+      "entry_date": "2026-10-13",
+      "exit_date": "2026-10-14",
+      "entry_price": 304.0,
+      "exit_price": 349.5,
+      "shares": 1594,
+      "pnl": 71691.35,
+      "reason": "RISK_OFF"
+    },
+    {
+      "symbol": "COFORGE",
+      "entry_date": "2026-10-13",
+      "exit_date": "2026-10-14",
+      "entry_price": 1929.0,
+      "exit_price": 1928.0,
+      "shares": 251,
+      "pnl": -976.89,
+      "reason": "RISK_OFF"
+    },
+    {
+      "symbol": "HINDZINC",
+      "entry_date": "2026-11-05",
+      "exit_date": "2026-11-20",
+      "entry_price": 570.75,
+      "exit_price": 521.6,
+      "shares": 855,
+      "pnl": -42692.2,
+      "reason": "HARD_STOP"
+    },
+    {
+      "symbol": "BAJAJ-AUTO",
+      "entry_date": "2026-11-11",
+      "exit_date": "2026-12-04",
+      "entry_price": 11040.0,
+      "exit_price": 10027.0,
+      "shares": 44,
+      "pnl": -45233.78,
+      "reason": "HARD_STOP"
+    }
+  ],
+  "nav_series": [
+    {
+      "date": "2026-09-01",
+      "nav": 9997758.56,
+      "cash": 8503462.45,
+      "invested": 1494296.11,
+      "deployment_pct": 14.95,
+      "regime": "CHOPPY",
+      "breadth_50sma": 43.12,
+      "open_positions": 3
+    },
+    {
+      "date": "2026-09-02",
+      "nav": 9962146.68,
+      "cash": 8503462.45,
+      "invested": 1458684.23,
+      "deployment_pct": 14.64,
+      "regime": "CHOPPY",
+      "breadth_50sma": 43.48,
+      "open_positions": 3
+    },
+    {
+      "date": "2026-09-03",
+      "nav": 10042087.81,
+      "cash": 7497875.81,
+      "invested": 2544212.0,
+      "deployment_pct": 25.34,
+      "regime": "MODERATE_UPTREND",
+      "breadth_50sma": 50.0,
+      "open_positions": 5
+    },
+    {
+      "date": "2026-09-04",
+      "nav": 10136407.45,
+      "cash": 7497875.81,
+      "invested": 2638531.64,
+      "deployment_pct": 26.03,
+      "regime": "MODERATE_UPTREND",
+      "breadth_50sma": 49.07,
+      "open_positions": 5
+    },
+    {
+      "date": "2026-09-07",
+      "nav": 10113228.63,
+      "cash": 5978654.02,
+      "invested": 4134574.61,
+      "deployment_pct": 40.88,
+      "regime": "MODERATE_UPTREND",
+      "breadth_50sma": 46.58,
+      "open_positions": 8
+    },
+    {
+      "date": "2026-09-08",
+      "nav": 10107099.82,
+      "cash": 5978654.02,
+      "invested": 4128445.8,
+      "deployment_pct": 40.85,
+      "regime": "MODERATE_UPTREND",
+      "breadth_50sma": 47.2,
+      "open_positions": 8
+    },
+    {
+      "date": "2026-09-09",
+      "nav": 10060447.52,
+      "cash": 5978654.02,
+      "invested": 4081793.5,
+      "deployment_pct": 40.57,
+      "regime": "MODERATE_UPTREND",
+      "breadth_50sma": 46.01,
+      "open_positions": 8
+    },
+    {
+      "date": "2026-09-10",
+      "nav": 10075830.14,
+      "cash": 5978654.02,
+      "invested": 4097176.12,
+      "deployment_pct": 40.66,
+      "regime": "CHOPPY",
+      "breadth_50sma": 41.61,
+      "open_positions": 8
+    },
+    {
+      "date": "2026-09-11",
+      "nav": 9968466.86,
+      "cash": 6479475.0,
+      "invested": 3488991.86,
+      "deployment_pct": 35.0,
+      "regime": "CHOPPY",
+      "breadth_50sma": 36.02,
+      "open_positions": 7
+    },
+    {
+      "date": "2026-09-15",
+      "nav": 9795663.29,
+      "cash": 8409980.59,
+      "invested": 1385682.7,
+      "deployment_pct": 14.15,
+      "regime": "CHOPPY",
+      "breadth_50sma": 30.25,
+      "open_positions": 3
+    },
+    {
+      "date": "2026-09-16",
+      "nav": 9799092.64,
+      "cash": 8409980.59,
+      "invested": 1389112.05,
+      "deployment_pct": 14.18,
+      "regime": "CHOPPY",
+      "breadth_50sma": 33.54,
+      "open_positions": 3
+    },
+    {
+      "date": "2026-09-17",
+      "nav": 9826439.43,
+      "cash": 7917972.12,
+      "invested": 1908467.31,
+      "deployment_pct": 19.42,
+      "regime": "CHOPPY",
+      "breadth_50sma": 32.1,
+      "open_positions": 4
+    },
+    {
+      "date": "2026-09-18",
+      "nav": 9840956.7,
+      "cash": 7426891.2,
+      "invested": 2414065.5,
+      "deployment_pct": 24.53,
+      "regime": "CHOPPY",
+      "breadth_50sma": 36.81,
+      "open_positions": 5
+    },
+    {
+      "date": "2026-09-21",
+      "nav": 9863230.89,
+      "cash": 7426891.2,
+      "invested": 2436339.69,
+      "deployment_pct": 24.7,
+      "regime": "CHOPPY",
+      "breadth_50sma": 33.95,
+      "open_positions": 5
+    },
+    {
+      "date": "2026-09-22",
+      "nav": 9828746.0,
+      "cash": 7880729.42,
+      "invested": 1948016.58,
+      "deployment_pct": 19.82,
+      "regime": "CHOPPY",
+      "breadth_50sma": 35.58,
+      "open_positions": 4
+    },
+    {
+      "date": "2026-09-23",
+      "nav": 9825272.39,
+      "cash": 6896652.8,
+      "invested": 2928619.59,
+      "deployment_pct": 29.81,
+      "regime": "CHOPPY",
+      "breadth_50sma": 39.75,
+      "open_positions": 6
+    },
+    {
+      "date": "2026-09-24",
+      "nav": 9729956.13,
+      "cash": 6789690.53,
+      "invested": 2940265.6,
+      "deployment_pct": 30.22,
+      "regime": "CHOPPY",
+      "breadth_50sma": 34.18,
+      "open_positions": 6
+    },
+    {
+      "date": "2026-09-25",
+      "nav": 9810846.89,
+      "cash": 6789690.53,
+      "invested": 3021156.36,
+      "deployment_pct": 30.79,
+      "regime": "CHOPPY",
+      "breadth_50sma": 36.48,
+      "open_positions": 6
+    },
+    {
+      "date": "2026-09-28",
+      "nav": 9753959.36,
+      "cash": 9753959.36,
+      "invested": 0,
+      "deployment_pct": 0.0,
+      "regime": "RISK_OFF",
+      "breadth_50sma": 29.38,
+      "open_positions": 0
+    },
+    {
+      "date": "2026-09-29",
+      "nav": 9753959.36,
+      "cash": 9753959.36,
+      "invested": 0,
+      "deployment_pct": 0.0,
+      "regime": "RISK_OFF",
+      "breadth_50sma": 29.27,
+      "open_positions": 0
+    },
+    {
+      "date": "2026-09-30",
+      "nav": 9753959.36,
+      "cash": 9753959.36,
+      "invested": 0,
+      "deployment_pct": 0.0,
+      "regime": "RISK_OFF",
+      "breadth_50sma": 27.44,
+      "open_positions": 0
+    },
+    {
+      "date": "2026-10-01",
+      "nav": 9753959.36,
+      "cash": 9753959.36,
+      "invested": 0,
+      "deployment_pct": 0.0,
+      "regime": "RISK_OFF",
+      "breadth_50sma": 26.22,
+      "open_positions": 0
+    },
+    {
+      "date": "2026-10-05",
+      "nav": 9753959.36,
+      "cash": 9753959.36,
+      "invested": 0,
+      "deployment_pct": 0.0,
+      "regime": "RISK_OFF",
+      "breadth_50sma": 29.56,
+      "open_positions": 0
+    },
+    {
+      "date": "2026-10-06",
+      "nav": 9753959.36,
+      "cash": 9753959.36,
+      "invested": 0,
+      "deployment_pct": 0.0,
+      "regime": "RISK_OFF",
+      "breadth_50sma": 29.88,
+      "open_positions": 0
+    },
+    {
+      "date": "2026-10-07",
+      "nav": 9751036.22,
+      "cash": 7802274.74,
+      "invested": 1948761.48,
+      "deployment_pct": 19.99,
+      "regime": "CHOPPY",
+      "breadth_50sma": 30.86,
+      "open_positions": 4
+    },
+    {
+      "date": "2026-10-08",
+      "nav": 9693029.79,
+      "cash": 9693029.79,
+      "invested": 0,
+      "deployment_pct": 0.0,
+      "regime": "RISK_OFF",
+      "breadth_50sma": 23.75,
+      "open_positions": 0
+    },
+    {
+      "date": "2026-10-09",
+      "nav": 9693029.79,
+      "cash": 9693029.79,
+      "invested": 0,
+      "deployment_pct": 0.0,
+      "regime": "RISK_OFF",
+      "breadth_50sma": 29.88,
+      "open_positions": 0
+    },
+    {
+      "date": "2026-10-12",
+      "nav": 9693029.79,
+      "cash": 9693029.79,
+      "invested": 0,
+      "deployment_pct": 0.0,
+      "regime": "RISK_OFF",
+      "breadth_50sma": 29.01,
+      "open_positions": 0
+    },
+    {
+      "date": "2026-10-13",
+      "nav": 9691576.66,
+      "cash": 8722821.66,
+      "invested": 968755.0,
+      "deployment_pct": 10.0,
+      "regime": "CHOPPY",
+      "breadth_50sma": 33.33,
+      "open_positions": 2
+    },
+    {
+      "date": "2026-10-14",
+      "nav": 9762291.11,
+      "cash": 9762291.11,
+      "invested": 0,
+      "deployment_pct": 0.0,
+      "regime": "RISK_OFF",
+      "breadth_50sma": 29.88,
+      "open_positions": 0
+    },
+    {
+      "date": "2026-10-15",
+      "nav": 9762291.11,
+      "cash": 9762291.11,
+      "invested": 0,
+      "deployment_pct": 0.0,
+      "regime": "RISK_OFF",
+      "breadth_50sma": 26.22,
+      "open_positions": 0
+    },
+    {
+      "date": "2026-10-16",
+      "nav": 9762291.11,
+      "cash": 9762291.11,
+      "invested": 0,
+      "deployment_pct": 0.0,
+      "regime": "RISK_OFF",
+      "breadth_50sma": 27.71,
+      "open_positions": 0
+    },
+    {
+      "date": "2026-10-19",
+      "nav": 9762291.11,
+      "cash": 9762291.11,
+      "invested": 0,
+      "deployment_pct": 0.0,
+      "regime": "RISK_OFF",
+      "breadth_50sma": 24.24,
+      "open_positions": 0
+    },
+    {
+      "date": "2026-10-21",
+      "nav": 9762291.11,
+      "cash": 9762291.11,
+      "invested": 0,
+      "deployment_pct": 0.0,
+      "regime": "RISK_OFF",
+      "breadth_50sma": 19.75,
+      "open_positions": 0
+    },
+    {
+      "date": "2026-10-22",
+      "nav": 9762291.11,
+      "cash": 9762291.11,
+      "invested": 0,
+      "deployment_pct": 0.0,
+      "regime": "RISK_OFF",
+      "breadth_50sma": 14.81,
+      "open_positions": 0
+    },
+    {
+      "date": "2026-10-23",
+      "nav": 9762291.11,
+      "cash": 9762291.11,
+      "invested": 0,
+      "deployment_pct": 0.0,
+      "regime": "RISK_OFF",
+      "breadth_50sma": 12.73,
+      "open_positions": 0
+    },
+    {
+      "date": "2026-10-26",
+      "nav": 9762291.11,
+      "cash": 9762291.11,
+      "invested": 0,
+      "deployment_pct": 0.0,
+      "regime": "RISK_OFF",
+      "breadth_50sma": 12.96,
+      "open_positions": 0
+    },
+    {
+      "date": "2026-10-27",
+      "nav": 9762291.11,
+      "cash": 9762291.11,
+      "invested": 0,
+      "deployment_pct": 0.0,
+      "regime": "RISK_OFF",
+      "breadth_50sma": 15.85,
+      "open_positions": 0
+    },
+    {
+      "date": "2026-10-28",
+      "nav": 9762291.11,
+      "cash": 9762291.11,
+      "invested": 0,
+      "deployment_pct": 0.0,
+      "regime": "RISK_OFF",
+      "breadth_50sma": 15.38,
+      "open_positions": 0
+    },
+    {
+      "date": "2026-10-29",
+      "nav": 9762291.11,
+      "cash": 9762291.11,
+      "invested": 0,
+      "deployment_pct": 0.0,
+      "regime": "RISK_OFF",
+      "breadth_50sma": 16.47,
+      "open_positions": 0
+    },
+    {
+      "date": "2026-10-30",
+      "nav": 9762291.11,
+      "cash": 9762291.11,
+      "invested": 0,
+      "deployment_pct": 0.0,
+      "regime": "RISK_OFF",
+      "breadth_50sma": 17.92,
+      "open_positions": 0
+    },
+    {
+      "date": "2026-11-02",
+      "nav": 9762291.11,
+      "cash": 9762291.11,
+      "invested": 0,
+      "deployment_pct": 0.0,
+      "regime": "RISK_OFF",
+      "breadth_50sma": 21.71,
+      "open_positions": 0
+    },
+    {
+      "date": "2026-11-03",
+      "nav": 9762291.11,
+      "cash": 9762291.11,
+      "invested": 0,
+      "deployment_pct": 0.0,
+      "regime": "RISK_OFF",
+      "breadth_50sma": 21.71,
+      "open_positions": 0
+    },
+    {
+      "date": "2026-11-04",
+      "nav": 9762291.11,
+      "cash": 9762291.11,
+      "invested": 0,
+      "deployment_pct": 0.0,
+      "regime": "RISK_OFF",
+      "breadth_50sma": 27.33,
+      "open_positions": 0
+    },
+    {
+      "date": "2026-11-05",
+      "nav": 9758665.69,
+      "cash": 7341722.14,
+      "invested": 2416943.55,
+      "deployment_pct": 24.77,
+      "regime": "CHOPPY",
+      "breadth_50sma": 39.66,
+      "open_positions": 5
+    },
+    {
+      "date": "2026-11-06",
+      "nav": 9766046.47,
+      "cash": 6363805.77,
+      "invested": 3402240.7,
+      "deployment_pct": 34.84,
+      "regime": "CHOPPY",
+      "breadth_50sma": 38.07,
+      "open_positions": 7
+    },
+    {
+      "date": "2026-11-08",
+      "nav": 9754876.02,
+      "cash": 6363805.77,
+      "invested": 3391070.25,
+      "deployment_pct": 34.76,
+      "regime": "MODERATE_UPTREND",
+      "breadth_50sma": 45.66,
+      "open_positions": 7
+    },
+    {
+      "date": "2026-11-09",
+      "nav": 9774448.06,
+      "cash": 6363805.77,
+      "invested": 3410642.29,
+      "deployment_pct": 34.89,
+      "regime": "CHOPPY",
+      "breadth_50sma": 44.51,
+      "open_positions": 7
+    },
+    {
+      "date": "2026-11-11",
+      "nav": 9847042.78,
+      "cash": 4398226.33,
+      "invested": 5448816.45,
+      "deployment_pct": 55.33,
+      "regime": "MODERATE_UPTREND",
+      "breadth_50sma": 48.6,
+      "open_positions": 11
+    },
+    {
+      "date": "2026-11-12",
+      "nav": 9865579.55,
+      "cash": 3904488.44,
+      "invested": 5961091.11,
+      "deployment_pct": 60.42,
+      "regime": "MODERATE_UPTREND",
+      "breadth_50sma": 51.98,
+      "open_positions": 12
+    },
+    {
+      "date": "2026-11-13",
+      "nav": 9819650.17,
+      "cash": 2946635.71,
+      "invested": 6873014.46,
+      "deployment_pct": 69.99,
+      "regime": "MODERATE_UPTREND",
+      "breadth_50sma": 52.54,
+      "open_positions": 14
+    },
+    {
+      "date": "2026-11-16",
+      "nav": 9788682.88,
+      "cash": 2946635.71,
+      "invested": 6842047.17,
+      "deployment_pct": 69.9,
+      "regime": "MODERATE_UPTREND",
+      "breadth_50sma": 46.07,
+      "open_positions": 14
+    },
+    {
+      "date": "2026-11-17",
+      "nav": 9877721.82,
+      "cash": 2946635.71,
+      "invested": 6931086.11,
+      "deployment_pct": 70.17,
+      "regime": "CHOPPY",
+      "breadth_50sma": 43.82,
+      "open_positions": 14
+    },
+    {
+      "date": "2026-11-18",
+      "nav": 9812750.29,
+      "cash": 2946635.71,
+      "invested": 6866114.58,
+      "deployment_pct": 69.97,
+      "regime": "CHOPPY",
+      "breadth_50sma": 43.18,
+      "open_positions": 14
+    },
+    {
+      "date": "2026-11-19",
+      "nav": 9919137.41,
+      "cash": 2946635.71,
+      "invested": 6972501.7,
+      "deployment_pct": 70.29,
+      "regime": "CHOPPY",
+      "breadth_50sma": 42.05,
+      "open_positions": 14
+    },
+    {
+      "date": "2026-11-20",
+      "nav": 9937880.3,
+      "cash": 3391934.76,
+      "invested": 6545945.54,
+      "deployment_pct": 65.87,
+      "regime": "CHOPPY",
+      "breadth_50sma": 37.85,
+      "open_positions": 13
+    },
+    {
+      "date": "2026-11-23",
+      "nav": 9886785.23,
+      "cash": 3391934.76,
+      "invested": 6494850.47,
+      "deployment_pct": 65.69,
+      "regime": "CHOPPY",
+      "breadth_50sma": 35.96,
+      "open_positions": 13
+    },
+    {
+      "date": "2026-11-25",
+      "nav": 9883110.9,
+      "cash": 3391934.76,
+      "invested": 6491176.14,
+      "deployment_pct": 65.68,
+      "regime": "CHOPPY",
+      "breadth_50sma": 37.14,
+      "open_positions": 13
+    },
+    {
+      "date": "2026-11-26",
+      "nav": 9885897.63,
+      "cash": 3391934.76,
+      "invested": 6493962.87,
+      "deployment_pct": 65.69,
+      "regime": "CHOPPY",
+      "breadth_50sma": 38.2,
+      "open_positions": 13
+    },
+    {
+      "date": "2026-11-27",
+      "nav": 9882300.25,
+      "cash": 3391934.76,
+      "invested": 6490365.49,
+      "deployment_pct": 65.68,
+      "regime": "CHOPPY",
+      "breadth_50sma": 43.18,
+      "open_positions": 13
+    },
+    {
+      "date": "2026-11-30",
+      "nav": 10013273.37,
+      "cash": 3391934.76,
+      "invested": 6621338.61,
+      "deployment_pct": 66.13,
+      "regime": "CHOPPY",
+      "breadth_50sma": 41.9,
+      "open_positions": 13
+    },
+    {
+      "date": "2026-12-01",
+      "nav": 9939193.45,
+      "cash": 3391934.76,
+      "invested": 6547258.69,
+      "deployment_pct": 65.87,
+      "regime": "CHOPPY",
+      "breadth_50sma": 44.57,
+      "open_positions": 13
+    },
+    {
+      "date": "2026-12-02",
+      "nav": 9895097.86,
+      "cash": 3391934.76,
+      "invested": 6503163.1,
+      "deployment_pct": 65.72,
+      "regime": "CHOPPY",
+      "breadth_50sma": 44.38,
+      "open_positions": 13
+    },
+    {
+      "date": "2026-12-03",
+      "nav": 9861797.73,
+      "cash": 3391934.76,
+      "invested": 6469862.97,
+      "deployment_pct": 65.61,
+      "regime": "CHOPPY",
+      "breadth_50sma": 43.02,
+      "open_positions": 13
+    },
+    {
+      "date": "2026-12-04",
+      "nav": 9869115.33,
+      "cash": 3832460.97,
+      "invested": 6036654.36,
+      "deployment_pct": 61.17,
+      "regime": "CHOPPY",
+      "breadth_50sma": 40.46,
+      "open_positions": 12
+    },
+    {
+      "date": "2026-12-07",
+      "nav": 9898435.22,
+      "cash": 3832460.97,
+      "invested": 6065974.25,
+      "deployment_pct": 61.28,
+      "regime": "CHOPPY",
+      "breadth_50sma": 41.95,
+      "open_positions": 12
+    },
+    {
+      "date": "2026-12-08",
+      "nav": 9948357.72,
+      "cash": 3832460.97,
+      "invested": 6115896.75,
+      "deployment_pct": 61.48,
+      "regime": "CHOPPY",
+      "breadth_50sma": 42.7,
+      "open_positions": 12
+    },
+    {
+      "date": "2026-12-09",
+      "nav": 9959248.84,
+      "cash": 3832460.97,
+      "invested": 6126787.87,
+      "deployment_pct": 61.52,
+      "regime": "CHOPPY",
+      "breadth_50sma": 43.18,
+      "open_positions": 12
+    },
+    {
+      "date": "2026-12-10",
+      "nav": 9965939.61,
+      "cash": 3832460.97,
+      "invested": 6133478.64,
+      "deployment_pct": 61.54,
+      "regime": "CHOPPY",
+      "breadth_50sma": 42.61,
+      "open_positions": 12
+    },
+    {
+      "date": "2026-12-11",
+      "nav": 9974591.95,
+      "cash": 3832460.97,
+      "invested": 6142130.98,
+      "deployment_pct": 61.58,
+      "regime": "CHOPPY",
+      "breadth_50sma": 40.91,
+      "open_positions": 12
+    },
+    {
+      "date": "2026-12-14",
+      "nav": 9928484.84,
+      "cash": 3832460.97,
+      "invested": 6096023.87,
+      "deployment_pct": 61.4,
+      "regime": "CHOPPY",
+      "breadth_50sma": 39.89,
+      "open_positions": 12
+    }
+  ]
+}
