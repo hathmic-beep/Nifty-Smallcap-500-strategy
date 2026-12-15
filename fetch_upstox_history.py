@@ -1,6 +1,5 @@
 import gzip
 import io
-import json
 import os
 import time
 from datetime import datetime, timedelta
@@ -11,8 +10,29 @@ import pandas as pd
 import requests
 
 DATA_START_DATE = "2026-04-01"
+
 NSE_MASTER_URL = "https://assets.upstox.com/market-quote/instruments/exchange/NSE.csv.gz"
-NSE_SMALLCAP500_CSV_URL = "https://nsearchives.nseindia.com/content/indices/ind_niftysmallcap500list.csv"
+
+LOCAL_CONSTITUENT_CANDIDATES = [
+    "ind_niftysmallcap500list.csv",
+    "data/ind_niftysmallcap500list.csv",
+    "ind_nifty500list.csv",
+    "data/ind_nifty500list.csv",
+    "ind_niftysmallcap250list.csv",
+    "data/ind_niftysmallcap250list.csv",
+]
+
+NSE_FALLBACK_URLS = [
+    "https://nsearchives.nseindia.com/content/indices/ind_nifty500list.csv",
+    "https://nsearchives.nseindia.com/content/indices/ind_niftysmallcap250list.csv",
+]
+
+
+def _safe_str(val) -> str:
+    if val is None or pd.isna(val):
+        return ""
+    s = str(val).strip()
+    return "" if s.lower() in {"", "nan", "none", "null"} else s
 
 
 def get_headers() -> dict:
@@ -25,30 +45,81 @@ def get_headers() -> dict:
     }
 
 
-def load_smallcap500_constituents(csv_path: str = "ind_niftysmallcap500list.csv") -> pd.DataFrame:
-    path = Path(csv_path)
-    if path.exists():
-        df = pd.read_csv(path, encoding="utf-8-sig")
-    else:
-        resp = requests.get(
-            NSE_SMALLCAP500_CSV_URL,
-            headers={"User-Agent": "Mozilla/5.0"},
-            timeout=30,
-        )
-        resp.raise_for_status()
-        df = pd.read_csv(io.StringIO(resp.text), encoding="utf-8-sig")
-
-    df.columns = [str(c).strip() for c in df.columns]
-    sym_col = next((c for c in df.columns if c.lower() in {"symbol", "ticker"}), None)
+def _parse_symbol_df(df: pd.DataFrame) -> pd.DataFrame:
+    df.columns = [_safe_str(c) for c in df.columns]
+    sym_col = next(
+        (c for c in df.columns if c.lower() in {"symbol", "ticker", "tradingsymbol"}),
+        None,
+    )
     if not sym_col:
-        raise RuntimeError(f"Could not find Symbol column in {csv_path}. Columns: {list(df.columns)}")
+        raise RuntimeError(f"Could not find Symbol column. Columns: {list(df.columns)}")
 
     isin_col = next((c for c in df.columns if "isin" in c.lower()), None)
-    out = pd.DataFrame()
-    out["symbol"] = df[sym_col].astype(str).str.strip().str.upper()
-    out["isin"] = df[isin_col].astype(str).str.strip() if isin_col else ""
-    out = out[out["symbol"] != ""].drop_duplicates(subset=["symbol"]).reset_index(drop=True)
-    return out
+
+    rows = []
+    seen = set()
+    for _, r in df.iterrows():
+        sym = _safe_str(r.get(sym_col)).upper()
+        if not sym or sym in seen:
+            continue
+        seen.add(sym)
+        isin = _safe_str(r.get(isin_col)) if isin_col else ""
+        rows.append({"symbol": sym, "isin": isin})
+
+    if not rows:
+        raise RuntimeError("Constituent DataFrame contained zero valid symbols.")
+    return pd.DataFrame(rows)
+
+
+def load_smallcap500_constituents(
+    csv_path: str = "ind_niftysmallcap500list.csv",
+    master_df: pd.DataFrame | None = None,
+) -> pd.DataFrame:
+    candidates = [csv_path] + [p for p in LOCAL_CONSTITUENT_CANDIDATES if p != csv_path]
+    for p in candidates:
+        path = Path(p)
+        if path.exists() and path.stat().st_size > 0:
+            print(f"Loaded constituent list from local file: {p}")
+            return _parse_symbol_df(pd.read_csv(path, encoding="utf-8-sig"))
+
+    nse_headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+        "Referer": "https://www.nseindia.com/",
+    }
+    for url in NSE_FALLBACK_URLS:
+        try:
+            resp = requests.get(url, headers=nse_headers, timeout=25)
+            if resp.status_code == 200 and resp.text.strip():
+                parsed = _parse_symbol_df(pd.read_csv(io.StringIO(resp.text), encoding="utf-8-sig"))
+                if not parsed.empty:
+                    print(f"Loaded constituent list from NSE fallback URL: {url}")
+                    return parsed
+        except Exception:
+            continue
+
+    if master_df is not None and not master_df.empty:
+        print("No constituent CSV found; falling back to NSE equity symbols from Upstox master.")
+        eq = master_df.copy()
+        if "instrument_type" in eq.columns:
+            eq = eq[eq["instrument_type"].astype(str).str.strip().str.upper() == "EQ"]
+        rows = []
+        seen = set()
+        for _, r in eq.iterrows():
+            sym = _safe_str(r.get("tradingsymbol")).upper()
+            if not sym or sym in seen:
+                continue
+            seen.add(sym)
+            rows.append({
+                "symbol": sym,
+                "isin": _safe_str(r.get("isin")) if "isin" in eq.columns else "",
+            })
+        if rows:
+            return pd.DataFrame(rows[:500])
+
+    raise RuntimeError(
+        "Unable to load constituent list. Place ind_niftysmallcap500list.csv in the repo root "
+        "or ensure Upstox NSE master provides EQ symbols."
+    )
 
 
 def fetch_upstox_nse_master() -> pd.DataFrame:
@@ -57,46 +128,59 @@ def fetch_upstox_nse_master() -> pd.DataFrame:
     with gzip.GzipFile(fileobj=io.BytesIO(resp.content)) as gz:
         master = pd.read_csv(gz, low_memory=False)
 
-    master.columns = [str(c).strip() for c in master.columns]
-    if "exchange" in master.columns and "segment" in master.columns:
-        eq = master[(master["exchange"] == "NSE") & (master["segment"] == "NSE_EQ")].copy()
-    else:
-        eq = master.copy()
+    master.columns = [_safe_str(c) for c in master.columns]
+    eq = master.copy()
 
-    eq["tradingsymbol"] = eq["tradingsymbol"].astype(str).str.strip().str.upper()
-    return eq
+    if "exchange" in eq.columns:
+        eq = eq[eq["exchange"].astype(str).str.strip().str.upper() == "NSE"]
+    if "segment" in eq.columns:
+        nse_eq = eq[eq["segment"].astype(str).str.strip().str.upper() == "NSE_EQ"]
+        if not nse_eq.empty:
+            eq = nse_eq
+    if "instrument_type" in eq.columns:
+        eq_only = eq[eq["instrument_type"].astype(str).str.strip().str.upper() == "EQ"]
+        if not eq_only.empty:
+            eq = eq_only
+
+    return eq.reset_index(drop=True)
 
 
 def resolve_instrument_keys(constituents: pd.DataFrame, master: pd.DataFrame) -> dict[str, str]:
-    by_symbol = {}
+    by_symbol: dict[str, str] = {}
+    by_isin: dict[str, str] = {}
+
+    has_isin = "isin" in master.columns
     for _, row in master.iterrows():
-        sym = str(row.get("tradingsymbol", "")).strip().upper()
-        key = str(row.get("instrument_key", "")).strip()
+        sym = _safe_str(row.get("tradingsymbol")).upper()
+        key = _safe_str(row.get("instrument_key"))
         if sym and key and sym not in by_symbol:
             by_symbol[sym] = key
-
-    by_isin = {}
-    if "isin" in master.columns:
-        for _, row in master.iterrows():
-            isin = str(row.get("isin", "")).strip()
-            key = str(row.get("instrument_key", "")).strip()
-            if isin and isin != "nan" and key and isin not in by_isin:
+        if has_isin:
+            isin = _safe_str(row.get("isin"))
+            if isin and key and isin not in by_isin:
                 by_isin[isin] = key
 
-    mapping = {}
+    mapping: dict[str, str] = {}
     for _, row in constituents.iterrows():
-        sym = row["symbol"]
-        isin = row.get("isin", "")
+        sym = _safe_str(row.get("symbol")).upper()
+        isin = _safe_str(row.get("isin"))
         if sym in by_symbol:
             mapping[sym] = by_symbol[sym]
         elif isin and isin in by_isin:
             mapping[sym] = by_isin[isin]
+
     return mapping
 
 
-def fetch_daily_candles(instrument_key: str, from_date: str, to_date: str, headers: dict) -> pd.DataFrame:
+def fetch_daily_candles(
+    instrument_key: str,
+    from_date: str,
+    to_date: str,
+    headers: dict,
+) -> pd.DataFrame:
     encoded_key = requests.utils.quote(instrument_key, safe="")
     url = f"https://api.upstox.com/v3/historical-candle/{encoded_key}/days/1/{to_date}/{from_date}"
+
     resp = requests.get(url, headers=headers, timeout=25)
     if resp.status_code == 429:
         time.sleep(1.5)
@@ -109,7 +193,7 @@ def fetch_daily_candles(instrument_key: str, from_date: str, to_date: str, heade
         return pd.DataFrame()
 
     df = pd.DataFrame(candles, columns=["timestamp", "open", "high", "low", "close", "volume", "oi"])
-    df["date"] = pd.to_datetime(df["timestamp"]).dt.tz_localize(None).dt.normalize()
+    df["date"] = pd.to_datetime(df["timestamp"], errors="coerce").dt.tz_localize(None).dt.normalize()
     for col in ["open", "high", "low", "close", "volume"]:
         df[col] = pd.to_numeric(df[col], errors="coerce")
 
@@ -139,23 +223,34 @@ def build_universe_dataset(
         end_date = (datetime.now() + timedelta(days=1)).strftime("%Y-%m-%d")
 
     headers = get_headers()
-    constituents = load_smallcap500_constituents()
     master = fetch_upstox_nse_master()
+    constituents = load_smallcap500_constituents(master_df=master)
     key_map = resolve_instrument_keys(constituents, master)
 
-    print(f"Loaded {len(constituents)} Nifty Smallcap 500 symbols; mapped {len(key_map)} Upstox keys.")
+    print(
+        f"Constituents: {len(constituents)} | Mapped Upstox keys: {len(key_map)} | "
+        f"Window: {start_date} to {end_date}"
+    )
+
+    if not key_map:
+        raise RuntimeError("Resolved 0 Upstox instrument keys from constituent list and NSE master.")
 
     histories: dict[str, pd.DataFrame] = {}
+    total = len(key_map)
     for idx, (sym, inst_key) in enumerate(key_map.items(), start=1):
-        raw = fetch_daily_candles(inst_key, start_date, end_date, headers)
-        if len(raw) >= 55:
-            histories[sym] = enrich_indicators(raw)
-        if idx % 50 == 0:
-            print(f"Fetched {idx}/{len(key_map)} symbols ({len(histories)} valid)...")
+        try:
+            raw = fetch_daily_candles(inst_key, start_date, end_date, headers)
+            if len(raw) >= 55:
+                histories[sym] = enrich_indicators(raw)
+        except Exception as exc:
+            print(f"Skipping {sym} due to fetch error: {exc}")
+
+        if idx % 50 == 0 or idx == total:
+            print(f"Processed {idx}/{total} symbols ({len(histories)} valid histories).")
         time.sleep(0.08)
 
     if not histories:
-        raise RuntimeError("No historical candle DataFrames returned from Upstox.")
+        raise RuntimeError("No candle DataFrames returned from Upstox.")
 
     Path(cache_file).parent.mkdir(parents=True, exist_ok=True)
     combined = pd.concat(
