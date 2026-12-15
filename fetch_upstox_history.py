@@ -48,7 +48,11 @@ def get_headers() -> dict:
 def _parse_symbol_df(df: pd.DataFrame) -> pd.DataFrame:
     df.columns = [_safe_str(c) for c in df.columns]
     sym_col = next(
-        (c for c in df.columns if c.lower() in {"symbol", "ticker", "tradingsymbol"}),
+        (
+            c
+            for c in df.columns
+            if c.lower() in {"symbol", "ticker", "tradingsymbol", "trading_symbol"}
+        ),
         None,
     )
     if not sym_col:
@@ -63,7 +67,7 @@ def _parse_symbol_df(df: pd.DataFrame) -> pd.DataFrame:
         if not sym or sym in seen:
             continue
         seen.add(sym)
-        isin = _safe_str(r.get(isin_col)) if isin_col else ""
+        isin = _safe_str(r.get(isin_col)).upper() if isin_col else ""
         rows.append({"symbol": sym, "isin": isin})
 
     if not rows:
@@ -99,20 +103,22 @@ def load_smallcap500_constituents(
 
     if master_df is not None and not master_df.empty:
         print("No constituent CSV found; falling back to NSE equity symbols from Upstox master.")
-        eq = master_df.copy()
-        if "instrument_type" in eq.columns:
-            eq = eq[eq["instrument_type"].astype(str).str.strip().str.upper() == "EQ"]
+        sym_col = next(
+            (c for c in master_df.columns if c.lower() in {"trading_symbol", "tradingsymbol", "symbol"}),
+            None,
+        )
         rows = []
         seen = set()
-        for _, r in eq.iterrows():
-            sym = _safe_str(r.get("tradingsymbol")).upper()
-            if not sym or sym in seen:
-                continue
-            seen.add(sym)
-            rows.append({
-                "symbol": sym,
-                "isin": _safe_str(r.get("isin")) if "isin" in eq.columns else "",
-            })
+        if sym_col:
+            for _, r in master_df.iterrows():
+                sym = _safe_str(r.get(sym_col)).upper()
+                if not sym or sym in seen:
+                    continue
+                seen.add(sym)
+                rows.append({
+                    "symbol": sym,
+                    "isin": _safe_str(r.get("isin")).upper() if "isin" in master_df.columns else "",
+                })
         if rows:
             return pd.DataFrame(rows[:500])
 
@@ -131,43 +137,64 @@ def fetch_upstox_nse_master() -> pd.DataFrame:
     master.columns = [_safe_str(c) for c in master.columns]
     eq = master.copy()
 
-    if "exchange" in eq.columns:
-        eq = eq[eq["exchange"].astype(str).str.strip().str.upper() == "NSE"]
     if "segment" in eq.columns:
-        nse_eq = eq[eq["segment"].astype(str).str.strip().str.upper() == "NSE_EQ"]
-        if not nse_eq.empty:
-            eq = nse_eq
-    if "instrument_type" in eq.columns:
-        eq_only = eq[eq["instrument_type"].astype(str).str.strip().str.upper() == "EQ"]
-        if not eq_only.empty:
-            eq = eq_only
+        seg_eq = eq[eq["segment"].astype(str).str.strip().str.upper().isin({"NSE_EQ", "EQ"})]
+        if not seg_eq.empty:
+            eq = seg_eq
+    elif "exchange" in eq.columns:
+        ex_nse = eq[eq["exchange"].astype(str).str.strip().str.upper().isin({"NSE", "NSE_EQ"})]
+        if not ex_nse.empty:
+            eq = ex_nse
 
     return eq.reset_index(drop=True)
 
 
 def resolve_instrument_keys(constituents: pd.DataFrame, master: pd.DataFrame) -> dict[str, str]:
+    if master.empty:
+        return {}
+
+    sym_cols = [
+        c for c in master.columns
+        if c.lower() in {"trading_symbol", "tradingsymbol", "symbol", "underlying_symbol"}
+    ]
+    key_col = next((c for c in master.columns if c.lower() == "instrument_key"), None)
+    isin_col = next((c for c in master.columns if c.lower() == "isin"), None)
+
     by_symbol: dict[str, str] = {}
     by_isin: dict[str, str] = {}
 
-    has_isin = "isin" in master.columns
     for _, row in master.iterrows():
-        sym = _safe_str(row.get("tradingsymbol")).upper()
-        key = _safe_str(row.get("instrument_key"))
-        if sym and key and sym not in by_symbol:
-            by_symbol[sym] = key
-        if has_isin:
-            isin = _safe_str(row.get("isin"))
-            if isin and key and isin not in by_isin:
-                by_isin[isin] = key
+        key = _safe_str(row.get(key_col)) if key_col else ""
+        isin = _safe_str(row.get(isin_col)).upper() if isin_col else ""
+
+        if not key and isin:
+            key = f"NSE_EQ|{isin}"
+        if not key:
+            continue
+
+        for sc in sym_cols:
+            s_val = _safe_str(row.get(sc)).upper()
+            if s_val and s_val not in by_symbol:
+                by_symbol[s_val] = key
+
+        if isin and isin not in by_isin:
+            by_isin[isin] = key
 
     mapping: dict[str, str] = {}
     for _, row in constituents.iterrows():
         sym = _safe_str(row.get("symbol")).upper()
-        isin = _safe_str(row.get("isin"))
+        isin = _safe_str(row.get("isin")).upper()
         if sym in by_symbol:
             mapping[sym] = by_symbol[sym]
         elif isin and isin in by_isin:
             mapping[sym] = by_isin[isin]
+        elif isin:
+            mapping[sym] = f"NSE_EQ|{isin}"
+
+    if not mapping:
+        print(f"Master columns: {list(master.columns)}")
+        print(f"Sample constituent symbols: {constituents['symbol'].head(5).tolist()}")
+        print(f"Sample by_symbol keys: {list(by_symbol.items())[:5]}")
 
     return mapping
 
