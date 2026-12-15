@@ -1,0 +1,38 @@
+name: Run Nifty Smallcap 500 Strategy (From 2026-09-01)
+
+on:
+  schedule:
+    - cron: "30 10 * * 1-5"  # 4:00 PM IST on weekdays (after NSE close)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-strategy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Execute Nifty Smallcap 500 runner
+        env:
+          UPSTOX_ACCESS_TOKEN: ${{ secrets.UPSTOX_ACCESS_TOKEN }}
+        run: python strategy_runner.py
+
+      - name: Commit updated ledger and dashboard
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/smallcap500_ledger.json data/smallcap500_nav.csv docs/index.html
+          git diff --staged --quiet || git commit -m "Update Smallcap 500 simulation from 2026-09-01"
+          git pull --rebase origin main || true
+          git push origin HEAD:main
