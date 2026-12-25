@@ -1,13 +1,13 @@
 {
-  "updated_at_ist": "2026-12-24 17:26:27",
+  "updated_at_ist": "2026-12-25 17:21:44",
   "universe": "NIFTY SMALLCAP 500",
   "sim_start_date": "2026-09-01",
   "initial_capital": 10000000.0,
-  "latest_nav": 9981560.54,
-  "total_return_pct": -0.18,
-  "deployment_pct": 81.91,
-  "regime": "MODERATE_UPTREND",
-  "breadth_50sma": 46.49,
+  "latest_nav": 9844426.69,
+  "total_return_pct": -1.56,
+  "deployment_pct": 81.66,
+  "regime": "CHOPPY",
+  "breadth_50sma": 42.28,
   "open_positions_count": 15,
   "open_positions": [
     {
@@ -1083,6 +1083,16 @@
       "deployment_pct": 81.91,
       "regime": "MODERATE_UPTREND",
       "breadth_50sma": 46.49,
+      "open_positions": 15
+    },
+    {
+      "date": "2026-12-24",
+      "nav": 9844426.69,
+      "cash": 1805469.74,
+      "invested": 8038956.95,
+      "deployment_pct": 81.66,
+      "regime": "CHOPPY",
+      "breadth_50sma": 42.28,
       "open_positions": 15
     }
   ]
