@@ -1,14 +1,14 @@
 {
-  "updated_at_ist": "2026-12-25 17:21:44",
+  "updated_at_ist": "2026-12-28 21:00:23",
   "universe": "NIFTY SMALLCAP 500",
   "sim_start_date": "2026-09-01",
   "initial_capital": 10000000.0,
-  "latest_nav": 9844426.69,
-  "total_return_pct": -1.56,
-  "deployment_pct": 81.66,
+  "latest_nav": 9855644.07,
+  "total_return_pct": -1.44,
+  "deployment_pct": 76.3,
   "regime": "CHOPPY",
-  "breadth_50sma": 42.28,
-  "open_positions_count": 15,
+  "breadth_50sma": 43.89,
+  "open_positions_count": 14,
   "open_positions": [
     {
       "symbol": "ACE",
@@ -39,12 +39,6 @@
       "shares": 2204,
       "entry_price": 276.15,
       "entry_date": "2026-11-12"
-    },
-    {
-      "symbol": "BOSCHLTD",
-      "shares": 192,
-      "entry_price": 2545.0,
-      "entry_date": "2026-11-04"
     },
     {
       "symbol": "DATAPATTNS",
@@ -101,7 +95,7 @@
       "entry_date": "2026-11-05"
     }
   ],
-  "closed_trades_count": 20,
+  "closed_trades_count": 21,
   "recent_trades": [
     {
       "symbol": "ATHERENERG",
@@ -301,6 +295,16 @@
       "exit_price": 3658.6,
       "shares": 124,
       "pnl": -33094.1,
+      "reason": "TRAIL_STOP"
+    },
+    {
+      "symbol": "BOSCHLTD",
+      "entry_date": "2026-11-04",
+      "exit_date": "2026-12-28",
+      "entry_price": 2545.0,
+      "exit_price": 2765.0,
+      "shares": 192,
+      "pnl": 41443.68,
       "reason": "TRAIL_STOP"
     }
   ],
@@ -1094,6 +1098,16 @@
       "regime": "CHOPPY",
       "breadth_50sma": 42.28,
       "open_positions": 15
+    },
+    {
+      "date": "2026-12-28",
+      "nav": 9855644.07,
+      "cash": 2335553.42,
+      "invested": 7520090.65,
+      "deployment_pct": 76.3,
+      "regime": "CHOPPY",
+      "breadth_50sma": 43.89,
+      "open_positions": 14
     }
   ]
 }
