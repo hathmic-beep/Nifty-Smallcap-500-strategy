@@ -1,13 +1,13 @@
 {
-  "updated_at_ist": "2026-12-30 17:54:48",
+  "updated_at_ist": "2026-12-31 18:02:51",
   "universe": "NIFTY SMALLCAP 500",
   "sim_start_date": "2026-09-01",
   "initial_capital": 10000000.0,
-  "latest_nav": 9876560.82,
-  "total_return_pct": -1.23,
-  "deployment_pct": 76.35,
+  "latest_nav": 9840677.72,
+  "total_return_pct": -1.59,
+  "deployment_pct": 76.27,
   "regime": "CHOPPY",
-  "breadth_50sma": 41.28,
+  "breadth_50sma": 36.87,
   "open_positions_count": 14,
   "open_positions": [
     {
@@ -316,7 +316,7 @@
       "invested": 3490251.48,
       "deployment_pct": 34.92,
       "regime": "CHOPPY",
-      "breadth_50sma": 42.48,
+      "breadth_50sma": 42.37,
       "open_positions": 7
     },
     {
@@ -326,7 +326,7 @@
       "invested": 3474952.07,
       "deployment_pct": 34.82,
       "regime": "CHOPPY",
-      "breadth_50sma": 40.88,
+      "breadth_50sma": 40.76,
       "open_positions": 7
     },
     {
@@ -336,7 +336,7 @@
       "invested": 3490964.97,
       "deployment_pct": 34.93,
       "regime": "CHOPPY",
-      "breadth_50sma": 43.29,
+      "breadth_50sma": 43.17,
       "open_positions": 7
     },
     {
@@ -346,7 +346,7 @@
       "invested": 3496825.45,
       "deployment_pct": 35.0,
       "regime": "CHOPPY",
-      "breadth_50sma": 43.09,
+      "breadth_50sma": 42.97,
       "open_positions": 7
     },
     {
@@ -356,7 +356,7 @@
       "invested": 3504203.71,
       "deployment_pct": 35.05,
       "regime": "CHOPPY",
-      "breadth_50sma": 38.88,
+      "breadth_50sma": 38.96,
       "open_positions": 7
     },
     {
@@ -366,7 +366,7 @@
       "invested": 3482944.49,
       "deployment_pct": 35.0,
       "regime": "CHOPPY",
-      "breadth_50sma": 40.48,
+      "breadth_50sma": 40.56,
       "open_positions": 7
     },
     {
@@ -376,7 +376,7 @@
       "invested": 3504871.79,
       "deployment_pct": 35.14,
       "regime": "CHOPPY",
-      "breadth_50sma": 37.88,
+      "breadth_50sma": 37.95,
       "open_positions": 7
     },
     {
@@ -386,7 +386,7 @@
       "invested": 3490707.05,
       "deployment_pct": 35.05,
       "regime": "CHOPPY",
-      "breadth_50sma": 38.08,
+      "breadth_50sma": 38.15,
       "open_positions": 7
     },
     {
@@ -396,7 +396,7 @@
       "invested": 3477569.99,
       "deployment_pct": 34.97,
       "regime": "CHOPPY",
-      "breadth_50sma": 34.07,
+      "breadth_50sma": 34.14,
       "open_positions": 7
     },
     {
@@ -406,7 +406,7 @@
       "invested": 0,
       "deployment_pct": 0.0,
       "regime": "RISK_OFF",
-      "breadth_50sma": 25.25,
+      "breadth_50sma": 25.3,
       "open_positions": 0
     },
     {
@@ -416,7 +416,7 @@
       "invested": 0,
       "deployment_pct": 0.0,
       "regime": "RISK_OFF",
-      "breadth_50sma": 23.85,
+      "breadth_50sma": 23.9,
       "open_positions": 0
     },
     {
@@ -426,7 +426,7 @@
       "invested": 0,
       "deployment_pct": 0.0,
       "regime": "RISK_OFF",
-      "breadth_50sma": 25.45,
+      "breadth_50sma": 25.5,
       "open_positions": 0
     },
     {
@@ -436,7 +436,7 @@
       "invested": 3430273.55,
       "deployment_pct": 34.98,
       "regime": "CHOPPY",
-      "breadth_50sma": 35.87,
+      "breadth_50sma": 35.94,
       "open_positions": 7
     },
     {
@@ -446,7 +446,7 @@
       "invested": 3497152.2,
       "deployment_pct": 35.42,
       "regime": "CHOPPY",
-      "breadth_50sma": 33.47,
+      "breadth_50sma": 33.53,
       "open_positions": 7
     },
     {
@@ -456,7 +456,7 @@
       "invested": 3514222.25,
       "deployment_pct": 35.53,
       "regime": "CHOPPY",
-      "breadth_50sma": 34.07,
+      "breadth_50sma": 34.14,
       "open_positions": 7
     },
     {
@@ -466,7 +466,7 @@
       "invested": 3467605.5,
       "deployment_pct": 35.23,
       "regime": "CHOPPY",
-      "breadth_50sma": 39.08,
+      "breadth_50sma": 39.16,
       "open_positions": 7
     },
     {
@@ -476,7 +476,7 @@
       "invested": 3402554.55,
       "deployment_pct": 34.8,
       "regime": "CHOPPY",
-      "breadth_50sma": 30.66,
+      "breadth_50sma": 30.72,
       "open_positions": 7
     },
     {
@@ -486,7 +486,7 @@
       "invested": 0,
       "deployment_pct": 0.0,
       "regime": "RISK_OFF",
-      "breadth_50sma": 29.86,
+      "breadth_50sma": 29.92,
       "open_positions": 0
     },
     {
@@ -496,7 +496,7 @@
       "invested": 0,
       "deployment_pct": 0.0,
       "regime": "RISK_OFF",
-      "breadth_50sma": 21.64,
+      "breadth_50sma": 21.69,
       "open_positions": 0
     },
     {
@@ -506,7 +506,7 @@
       "invested": 0,
       "deployment_pct": 0.0,
       "regime": "RISK_OFF",
-      "breadth_50sma": 20.24,
+      "breadth_50sma": 20.28,
       "open_positions": 0
     },
     {
@@ -516,7 +516,7 @@
       "invested": 0,
       "deployment_pct": 0.0,
       "regime": "RISK_OFF",
-      "breadth_50sma": 21.84,
+      "breadth_50sma": 21.89,
       "open_positions": 0
     },
     {
@@ -526,7 +526,7 @@
       "invested": 0,
       "deployment_pct": 0.0,
       "regime": "RISK_OFF",
-      "breadth_50sma": 17.64,
+      "breadth_50sma": 17.67,
       "open_positions": 0
     },
     {
@@ -536,7 +536,7 @@
       "invested": 0,
       "deployment_pct": 0.0,
       "regime": "RISK_OFF",
-      "breadth_50sma": 20.24,
+      "breadth_50sma": 20.28,
       "open_positions": 0
     },
     {
@@ -546,7 +546,7 @@
       "invested": 0,
       "deployment_pct": 0.0,
       "regime": "RISK_OFF",
-      "breadth_50sma": 23.65,
+      "breadth_50sma": 23.69,
       "open_positions": 0
     },
     {
@@ -556,7 +556,7 @@
       "invested": 0,
       "deployment_pct": 0.0,
       "regime": "RISK_OFF",
-      "breadth_50sma": 23.65,
+      "breadth_50sma": 23.69,
       "open_positions": 0
     },
     {
@@ -566,7 +566,7 @@
       "invested": 0,
       "deployment_pct": 0.0,
       "regime": "RISK_OFF",
-      "breadth_50sma": 15.03,
+      "breadth_50sma": 15.06,
       "open_positions": 0
     },
     {
@@ -576,7 +576,7 @@
       "invested": 0,
       "deployment_pct": 0.0,
       "regime": "RISK_OFF",
-      "breadth_50sma": 17.84,
+      "breadth_50sma": 17.87,
       "open_positions": 0
     },
     {
@@ -586,7 +586,7 @@
       "invested": 0,
       "deployment_pct": 0.0,
       "regime": "RISK_OFF",
-      "breadth_50sma": 20.24,
+      "breadth_50sma": 20.28,
       "open_positions": 0
     },
     {
@@ -596,7 +596,7 @@
       "invested": 0,
       "deployment_pct": 0.0,
       "regime": "RISK_OFF",
-      "breadth_50sma": 21.84,
+      "breadth_50sma": 21.89,
       "open_positions": 0
     },
     {
@@ -606,7 +606,7 @@
       "invested": 0,
       "deployment_pct": 0.0,
       "regime": "RISK_OFF",
-      "breadth_50sma": 24.65,
+      "breadth_50sma": 24.7,
       "open_positions": 0
     },
     {
@@ -616,7 +616,7 @@
       "invested": 0,
       "deployment_pct": 0.0,
       "regime": "RISK_OFF",
-      "breadth_50sma": 19.84,
+      "breadth_50sma": 19.88,
       "open_positions": 0
     },
     {
@@ -626,7 +626,7 @@
       "invested": 0,
       "deployment_pct": 0.0,
       "regime": "RISK_OFF",
-      "breadth_50sma": 22.24,
+      "breadth_50sma": 22.29,
       "open_positions": 0
     },
     {
@@ -636,7 +636,7 @@
       "invested": 0,
       "deployment_pct": 0.0,
       "regime": "RISK_OFF",
-      "breadth_50sma": 18.44,
+      "breadth_50sma": 18.47,
       "open_positions": 0
     },
     {
@@ -646,7 +646,7 @@
       "invested": 0,
       "deployment_pct": 0.0,
       "regime": "RISK_OFF",
-      "breadth_50sma": 14.03,
+      "breadth_50sma": 14.06,
       "open_positions": 0
     },
     {
@@ -656,7 +656,7 @@
       "invested": 0,
       "deployment_pct": 0.0,
       "regime": "RISK_OFF",
-      "breadth_50sma": 13.23,
+      "breadth_50sma": 13.25,
       "open_positions": 0
     },
     {
@@ -666,7 +666,7 @@
       "invested": 0,
       "deployment_pct": 0.0,
       "regime": "RISK_OFF",
-      "breadth_50sma": 10.22,
+      "breadth_50sma": 10.24,
       "open_positions": 0
     },
     {
@@ -676,7 +676,7 @@
       "invested": 0,
       "deployment_pct": 0.0,
       "regime": "RISK_OFF",
-      "breadth_50sma": 12.83,
+      "breadth_50sma": 12.85,
       "open_positions": 0
     },
     {
@@ -686,7 +686,7 @@
       "invested": 0,
       "deployment_pct": 0.0,
       "regime": "RISK_OFF",
-      "breadth_50sma": 17.84,
+      "breadth_50sma": 17.87,
       "open_positions": 0
     },
     {
@@ -696,7 +696,7 @@
       "invested": 0,
       "deployment_pct": 0.0,
       "regime": "RISK_OFF",
-      "breadth_50sma": 19.04,
+      "breadth_50sma": 19.24,
       "open_positions": 0
     },
     {
@@ -706,7 +706,7 @@
       "invested": 0,
       "deployment_pct": 0.0,
       "regime": "RISK_OFF",
-      "breadth_50sma": 20.44,
+      "breadth_50sma": 20.64,
       "open_positions": 0
     },
     {
@@ -716,7 +716,7 @@
       "invested": 0,
       "deployment_pct": 0.0,
       "regime": "RISK_OFF",
-      "breadth_50sma": 19.04,
+      "breadth_50sma": 19.24,
       "open_positions": 0
     },
     {
@@ -726,7 +726,7 @@
       "invested": 0,
       "deployment_pct": 0.0,
       "regime": "RISK_OFF",
-      "breadth_50sma": 23.85,
+      "breadth_50sma": 24.05,
       "open_positions": 0
     },
     {
@@ -746,7 +746,7 @@
       "invested": 3420893.55,
       "deployment_pct": 34.98,
       "regime": "CHOPPY",
-      "breadth_50sma": 37.07,
+      "breadth_50sma": 37.27,
       "open_positions": 7
     },
     {
@@ -756,7 +756,7 @@
       "invested": 6820469.4,
       "deployment_pct": 69.87,
       "regime": "MODERATE_UPTREND",
-      "breadth_50sma": 46.29,
+      "breadth_50sma": 46.49,
       "open_positions": 14
     },
     {
@@ -766,7 +766,7 @@
       "invested": 6837045.15,
       "deployment_pct": 69.92,
       "regime": "MODERATE_UPTREND",
-      "breadth_50sma": 45.49,
+      "breadth_50sma": 45.69,
       "open_positions": 14
     },
     {
@@ -776,7 +776,7 @@
       "invested": 6866111.65,
       "deployment_pct": 70.01,
       "regime": "MODERATE_UPTREND",
-      "breadth_50sma": 49.7,
+      "breadth_50sma": 49.9,
       "open_positions": 14
     },
     {
@@ -786,7 +786,7 @@
       "invested": 6836700.6,
       "deployment_pct": 69.92,
       "regime": "MODERATE_UPTREND",
-      "breadth_50sma": 51.1,
+      "breadth_50sma": 51.3,
       "open_positions": 14
     },
     {
@@ -796,7 +796,7 @@
       "invested": 6836153.5,
       "deployment_pct": 69.92,
       "regime": "MODERATE_UPTREND",
-      "breadth_50sma": 57.72,
+      "breadth_50sma": 57.92,
       "open_positions": 14
     },
     {
@@ -806,7 +806,7 @@
       "invested": 8166432.15,
       "deployment_pct": 82.58,
       "regime": "STRONG_BULL",
-      "breadth_50sma": 61.72,
+      "breadth_50sma": 61.92,
       "open_positions": 16
     },
     {
@@ -886,7 +886,7 @@
       "invested": 7091676.42,
       "deployment_pct": 72.26,
       "regime": "MODERATE_UPTREND",
-      "breadth_50sma": 56.91,
+      "breadth_50sma": 56.71,
       "open_positions": 14
     },
     {
@@ -1117,6 +1117,16 @@
       "deployment_pct": 76.35,
       "regime": "CHOPPY",
       "breadth_50sma": 41.28,
+      "open_positions": 14
+    },
+    {
+      "date": "2026-12-30",
+      "nav": 9840677.72,
+      "cash": 2335553.42,
+      "invested": 7505124.3,
+      "deployment_pct": 76.27,
+      "regime": "CHOPPY",
+      "breadth_50sma": 36.87,
       "open_positions": 14
     }
   ]
